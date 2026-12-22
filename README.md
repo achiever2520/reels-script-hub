@@ -15,7 +15,7 @@
 | Edge Function `extract-script` (v1.2.0) | ⏳ **배포·비밀값 설정 필요** (미배포 → 지금은 링크 자동 추출 대신 ‘직접 대본 붙여넣기 / 샘플 데모’만 동작) |
 | 카카오 로그인(Supabase Auth) | ✅ 프로젝트에 `kakao` provider 활성 확인됨 · Redirect URL만 아래 체크 |
 | 비밀 키 | ✅ 저장소 전체 0건 (프론트는 publishable key만, 나머지는 Edge Function `Deno.env.get(...)`) |
-| 로컬 검증 | ✅ `verify.py` **166 / 166 PASS** (데스크톱 1280×800 · 모바일 390×844 · 실시간 모킹) |
+| 로컬 검증 | ✅ `verify.py` **168 / 168 PASS** (데스크톱 1280×800 · 모바일 390×844 · 실시간 모킹) · 라이브 포함 **175 / 175 PASS** · Edge Function `deno check` + 단위 테스트 19/19 |
 
 > 지금 사이트를 열면 **로그인 게이트**(카카오로 1초 시작 / 로그인 없이 체험 모드)가 뜨고, Edge Function이 배포되기 전까지 배지는 `데모·수동 모드`로 표시된다. 없는 결과를 지어내지 않고, 링크 추출을 누르면 “아직 자동 추출 서버가 연결되지 않았어요” 안내와 함께 **샘플 대본 / 직접 붙여넣기**를 제안한다.
 
@@ -67,7 +67,7 @@ projects/reels-script-hub/
 ├── index.html                                    # 단일 HTML (CSS·JS 인라인, supabase-js CDN만 사용)
 ├── supabase_setup.sql                            # 테이블 3개 + 공용 아카이브 뷰 + RLS + 원자적 사용량 RPC
 ├── supabase/functions/extract-script/index.ts    # Deno Edge Function (v1.2.0)
-├── verify.py                                     # Playwright 검증 (166 checks)
+├── verify.py                                     # Playwright 검증 (168 checks, 라이브 포함 175)
 └── README.md
 ```
 
@@ -277,7 +277,7 @@ curl -s "https://bdppkxapsetbbjjpqmah.supabase.co/functions/v1/extract-script?ac
 
 ```bash
 LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu \
-  python3 projects/reels-script-hub/verify.py            # 로컬: 166/166 PASS
+  python3 projects/reels-script-hub/verify.py            # 로컬: 168/168 PASS
 CI_LIVE=1 ... python3 projects/reels-script-hub/verify.py  # + 라이브 페이지 스모크(체험 모드)
 ```
 
