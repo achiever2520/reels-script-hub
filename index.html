@@ -52,6 +52,9 @@ a{color:inherit}
 .user-chip span{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .guest-chip{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;border:1px dashed var(--line2);color:var(--mut);white-space:nowrap}
 .top-kakao{height:30px;padding:0 10px;border-radius:999px;background:#FEE500;color:#191919;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none}
+.guide-btn{height:36px;padding:0 11px;border-radius:11px;border:1px solid #44521F;background:#131A08;color:var(--lime);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;transition:all .15s}
+.guide-btn:hover{background:#182109;border-color:#5A6D28}
+.gb-q{width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;font-family:ui-monospace,'SF Mono',monospace;line-height:1}
 
 /* ───── subnav ───── */
 .subnav{background:#090A08;border-bottom:1px solid var(--line)}
@@ -105,6 +108,28 @@ a{color:inherit}
 .us-item.full b{color:var(--warn)}
 .us-item.full .us-bar i{background:var(--warn)}
 
+/* ───── first-time guide card ───── */
+.guide-card{margin:0 0 14px;padding:18px 20px;border-radius:20px;border:1px solid #3A471C;background:linear-gradient(180deg,#12170A,#0E110C);box-shadow:0 16px 40px rgba(0,0,0,.26)}
+.gc-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
+.gc-head-l{min-width:0}
+.gc-kicker{display:inline-block;margin-bottom:6px;padding:3px 8px;border-radius:6px;background:var(--lime);color:var(--lime-ink);font-size:11px;font-weight:800;letter-spacing:.04em;font-family:ui-monospace,'SF Mono',monospace}
+.gc-title{margin:0;font-size:clamp(18px,2vw,23px);font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+.gc-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gc-step{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:#0B0D0A;min-width:0;transition:border-color .15s, background .15s}
+.gc-step:hover{border-color:var(--lime);background:#0E120A}
+.gc-top{display:flex;align-items:center;gap:8px}
+.gc-no{width:28px;height:28px;border-radius:9px;background:var(--lime);color:var(--lime-ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex:none}
+.gc-top b{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.gc-desc{font-size:12.5px;color:var(--mut);font-weight:600;line-height:1.5;word-break:keep-all}
+.gc-desc b{color:var(--txt);font-weight:800}
+.gc-desc em{font-style:normal;color:var(--dim)}
+.gc-demo{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid #4A4022;background:#1B1810;color:#EBD48B;font-size:13px;font-weight:700;line-height:1.5}
+.gc-demo::before{content:"!";width:20px;height:20px;border-radius:50%;background:#EBD48B;color:#221B04;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none}
+.gc-folded{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--mut);line-height:1.5}
+.gc-folded b{color:var(--lime)}
+.gc-folded .btn{flex:none}
+
 /* ───── rail ───── */
 .studio{padding-bottom:8px}
 .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
@@ -136,6 +161,9 @@ a{color:inherit}
 .field-lbl span{color:var(--dim);font-weight:600}
 .step-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .step-hint{font-size:12.5px;color:var(--dim);font-weight:600}
+.hint-line{margin:8px 0 0;font-size:12.5px;color:var(--dim);font-weight:600;line-height:1.5}
+.step-empty{margin-top:14px;padding:22px 16px;border:1px dashed var(--line2);border-radius:16px;text-align:center;color:var(--mut);font-size:13.5px;font-weight:600;line-height:1.65;background:#0A0C08}
+.step-empty b{color:var(--txt);font-weight:800}
 .sub-card{background:#0B0D0A;border:1px solid #1E211A;border-radius:16px;padding:16px;margin-top:12px}
 .sub-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .sub-card-head h4{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -313,11 +341,20 @@ a{color:inherit}
 
 /* gate */
 .gate{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:radial-gradient(900px 500px at 50% -120px, rgba(216,255,62,.13), transparent 62%), var(--bg)}
-.gate-card{width:100%;max-width:440px}
-.gate-logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.gate-card{width:100%;max-width:520px}
+.gate-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .gate-kicker{font-family:ui-monospace,'SF Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:var(--dim);font-weight:700}
-.gate-title{margin:0 0 14px;font-size:clamp(28px,7vw,40px);line-height:1.12;font-weight:800;letter-spacing:-0.04em}
-.gate-sub{margin:0 0 24px;font-size:15px;line-height:1.65;color:var(--mut);font-weight:500}
+.gate-eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--lime)}
+.gate-title{margin:0 0 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.13;font-weight:800;letter-spacing:-0.04em}
+.gate-sub{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--mut);font-weight:500}
+/* 게이트 3컷 미리보기 */
+.gate-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.gs-card{display:flex;align-items:flex-start;gap:10px;padding:13px 12px;border-radius:16px;border:1px solid #34421A;background:linear-gradient(180deg,#101408,#0C0E0B);min-width:0}
+.gs-no{width:28px;height:28px;border-radius:9px;background:var(--lime);color:var(--lime-ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex:none}
+.gs-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gs-t b{font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;word-break:keep-all}
+.gs-t em{font-style:normal;font-size:11.5px;color:var(--mut);font-weight:600;line-height:1.45;word-break:keep-all}
+.gate-note{margin:14px 0 0;font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.55;text-align:center}
 .gate-form{display:flex;flex-direction:column;gap:10px}
 .btn-kakao{width:100%;height:56px;border-radius:16px;background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;font-weight:800;letter-spacing:-0.02em;box-shadow:0 8px 24px rgba(254,229,0,.22);transition:transform .1s, opacity .15s}
 .btn-kakao:active{transform:scale(.985)}
@@ -361,6 +398,19 @@ a{color:inherit}
 .set-hint{margin:6px 0 0;font-size:12px;color:var(--dim);line-height:1.55;font-weight:600}
 .set-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .set-code{height:46px !important;font-size:15px !important}
+.gm-start{padding:12px 14px;border-radius:14px;border:1px solid #34421A;background:#101408;font-size:13.5px;font-weight:600;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.gm-start-k{display:block;font-size:11.5px;font-weight:800;color:var(--lime);letter-spacing:.04em;margin-bottom:2px}
+.gm-start b{color:var(--txt)}
+.gm-steps{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
+.gm-steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:11px 13px;border-radius:14px;border:1px solid var(--line2);background:#0B0D0A}
+.gm-no{width:32px;height:32px;border-radius:10px;background:var(--lime);color:var(--lime-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.gm-steps b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.02em;margin-bottom:1px}
+.gm-steps p{margin:0;font-size:12.5px;line-height:1.5;color:var(--mut);font-weight:600}
+.gm-steps p b{display:inline;font-size:inherit;color:var(--txt)}
+.gm-info{display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2);background:#0A0C08;margin-bottom:4px}
+.gm-info div{display:grid;grid-template-columns:118px 1fr;gap:8px;font-size:12.5px;line-height:1.5}
+.gm-info b{color:var(--txt);font-weight:800;word-break:keep-all}
+.gm-info span{color:var(--mut);font-weight:600}
 .ver{margin:18px 0 0;font-size:11px;color:var(--dim);font-family:ui-monospace,monospace;text-align:center}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:90;background:#F3F5EE;color:#0B0D08;font-size:13.5px;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .2s;max-width:calc(100vw - 32px);text-align:center;line-height:1.5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -370,11 +420,18 @@ a{color:inherit}
   .bp-full{display:none}
   .bp-short{display:flex;flex-direction:column}
   .brand-k{display:none}
-  .top-in{height:58px;padding:0 14px}
-  .top-r{gap:6px}
-  .mode-badge{padding:5px 8px;font-size:10.5px;gap:5px}
+  .top-in{height:58px;padding:0 10px;gap:6px}
+  .top .logo-mark{width:30px;height:30px;font-size:16px;border-radius:9px}
+  .brand{gap:8px}
+  .brand-n{font-size:13.5px}
+  .bp-short em{font-size:10.5px}
+  .top-r{gap:4px}
+  .mode-badge{padding:4px 7px;font-size:10px;gap:4px}
   .mb-full{display:none}
-  .icon-btn{width:32px;height:32px;border-radius:9px}
+  .top-kakao{height:28px;padding:0 8px;font-size:10.5px}
+  .guide-btn{width:30px;height:30px;padding:0;border-radius:9px;justify-content:center}
+  .guide-btn .gb-t{display:none}
+  .icon-btn{width:30px;height:30px;border-radius:9px}
   .user-chip{padding:2px;max-width:34px}
   .user-chip span{display:none}
   .guest-chip{display:none}
@@ -409,6 +466,31 @@ a{color:inherit}
   .lib-grid,.arc-grid{grid-template-columns:1fr}
   .us-bars{grid-template-columns:1fr}
   .foot{padding:18px 16px 34px}
+  /* gate */
+  .gate{padding:20px 16px}
+  .gate-logo{margin-bottom:12px}
+  .gate-title{font-size:28px}
+  .gate-sub{font-size:14px;margin-bottom:14px}
+  .gate-steps{grid-template-columns:1fr;gap:6px;margin-bottom:14px}
+  .gs-card{align-items:center;padding:9px 12px;border-radius:13px}
+  .gs-no{width:24px;height:24px;border-radius:7px;font-size:13px}
+  .gs-t{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .gs-t b{font-size:13.5px}
+  .gate-note{font-size:12px;margin-top:10px}
+  .gate-foot{margin-top:14px}
+  /* guide card */
+  .guide-card{padding:14px;border-radius:18px}
+  .gc-head{margin-bottom:10px}
+  .gc-title{font-size:17px}
+  .gc-tools{width:100%}
+  .gc-tools .btn{flex:1}
+  .gc-steps{grid-template-columns:1fr;gap:6px}
+  .gc-step{flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:13px}
+  .gc-top{flex:none;width:116px}
+  .gc-no{width:26px;height:26px;border-radius:8px;font-size:13px}
+  .gc-top b{font-size:14px}
+  .gc-desc{flex:1;font-size:12px}
+  .gm-info div{grid-template-columns:1fr;gap:0}
 }
 @media (min-width:761px){ .mb-short{display:none} }
 </style>
@@ -419,8 +501,14 @@ a{color:inherit}
 <div id="gate" class="gate" hidden>
   <div id="gateLogin" class="gate-card">
     <div class="gate-logo"><span class="logo-mark">A</span><span class="gate-kicker">AI X CONTENTS STUDY · SCRIPT HUB</span></div>
-    <h1 class="gate-title">에이텐츠 스터디<br><span class="lime">대본·기획본 스튜디오</span></h1>
-    <p class="gate-sub">이미 터진 시장 데이터에서 출발해, 내 이야기와 검증된 3초 훅으로 15분 만에 완성하는 에이텐츠 수강생 공용 스튜디오. 카카오로 1초 만에 시작하세요.</p>
+    <p class="gate-eyebrow">에이텐츠 스터디 · 대본·기획본 스튜디오</p>
+    <h1 class="gate-title">릴스 링크 하나만 넣으면,<br><span class="lime">대본과 기획본이 바로 나와요</span></h1>
+    <p class="gate-sub">인스타 릴스·유튜브 쇼츠 링크 하나로 15분 만에 오늘 올릴 대본까지. 수강생 공용 스튜디오예요.</p>
+    <div class="gate-steps" aria-label="3컷 초간단 미리보기">
+      <div class="gs-card"><span class="gs-no">①</span><div class="gs-t"><b>링크 붙여넣기</b><em>인스타 릴스·유튜브 쇼츠</em></div></div>
+      <div class="gs-card"><span class="gs-no">②</span><div class="gs-t"><b>대본·후신씨 자동 해부</b><em>0~3초 훅·본문·신뢰·CTA</em></div></div>
+      <div class="gs-card"><span class="gs-no">③</span><div class="gs-t"><b>내 이야기로 훅 5안 변주</b><em>오늘 찍을 대본 완성</em></div></div>
+    </div>
     <button id="gateKakaoBtn" class="btn-kakao" type="button">
       <svg viewBox="0 0 24 24" fill="#191919" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.87 1.87 5.4 4.68 6.8-.2.7-.73 2.6-.84 3-.13.51.19.5.4.37.17-.11 2.7-1.84 3.79-2.58.63.09 1.3.14 1.97.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
       <span>카카오로 1초 시작</span>
@@ -428,7 +516,8 @@ a{color:inherit}
     <p id="gateKakaoMsg" class="gate-msg" hidden></p>
     <div class="gate-or">또는</div>
     <button id="gateDemoBtn" class="gate-alt" type="button">로그인 없이 체험 모드로 둘러보기</button>
-    <p class="gate-foot">에이텐츠(AI X Contents) 스터디 1기 수강생 전용<br>카카오 로그인 후 초대코드를 처음 한 번만 확인해요. 체험 모드는 이 기기에서만 동작해요.</p>
+    <p class="gate-note">체험 모드로 먼저 둘러보거나, 카카오 로그인 → 초대코드(스터디 공지 확인)로 시작하세요.</p>
+    <p class="gate-foot">에이텐츠(AI X Contents) 스터디 1기 수강생 전용<br>초대코드는 처음 한 번만 확인해요. 체험 모드는 이 기기에서만 동작해요.</p>
   </div>
 
   <div id="gateInvite" class="gate-card" hidden>
@@ -462,6 +551,7 @@ a{color:inherit}
         <button id="btnTopLogin" class="top-kakao" type="button" hidden>카카오 로그인</button>
         <span id="modeBadge" class="mode-badge demo"><i></i><span id="modeBadgeTxt" class="mb-full">확인 중…</span><span id="modeBadgeShort" class="mb-short">확인 중</span></span>
         <span id="userChip" class="user-chip" hidden><img id="userAvaImg" alt="" hidden><span id="userAva" class="ava">사</span><span id="userName"></span></span>
+        <button id="btnGuide" class="guide-btn" type="button" aria-label="가이드 열기" title="30초 사용법 가이드"><span class="gb-q">?</span><span class="gb-t">가이드</span></button>
         <button id="btnSettings" class="icon-btn" type="button" aria-label="설정" title="설정">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -488,6 +578,46 @@ a{color:inherit}
     <section id="view-studio">
       <div class="hero">
         <div class="hero-in">
+          <!-- ══ 처음 오셨나요? 30초 사용법 가이드 (접기 / 다시 안 보기 · localStorage 저장) ══ -->
+          <section id="guideCard" class="guide-card" aria-label="30초 사용법 가이드">
+            <div id="guideOpen">
+              <div class="gc-head">
+                <div class="gc-head-l">
+                  <span class="gc-kicker">처음 오셨나요?</span>
+                  <h2 class="gc-title">30초 사용법 — <span class="lime">이 순서대로만</span> 누르면 돼요</h2>
+                </div>
+                <div class="gc-tools">
+                  <button id="btnGuideTry" class="btn primary sm" type="button">▶ 바로 체험하기</button>
+                  <button id="btnGuideFold" class="copy-btn sm" type="button">접기</button>
+                  <button id="btnGuideHide" class="copy-btn sm" type="button">다시 안 보기</button>
+                </div>
+              </div>
+              <div class="gc-steps" id="guideSteps">
+                <button class="gc-step" data-guide-step="1" type="button">
+                  <span class="gc-top"><span class="gc-no">①</span><b>내 이야기</b></span>
+                  <span class="gc-desc">내 경험 3줄만 적기 <em>(어려우면 예시 채우기 버튼 클릭)</em></span>
+                </button>
+                <button class="gc-step" data-guide-step="2" type="button">
+                  <span class="gc-top"><span class="gc-no">②</span><b>키워드 검색</b></span>
+                  <span class="gc-desc">프롬프트 복사해서 어사이드에 붙여넣고 떡상 영상 찾기</span>
+                </button>
+                <button class="gc-step" data-guide-step="3" type="button">
+                  <span class="gc-top"><span class="gc-no">③</span><b>링크 → 기획본</b></span>
+                  <span class="gc-desc">찾은 링크 넣고 대본·<b>후·신·씨</b> 뽑고 훅 5개 변주</span>
+                </button>
+                <button class="gc-step" data-guide-step="4" type="button">
+                  <span class="gc-top"><span class="gc-no">④</span><b>임시저장</b></span>
+                  <span class="gc-desc">완성한 대본 복사해서 어사이드로 인스타 임시저장</span>
+                </button>
+              </div>
+              <div id="guideDemoBanner" class="gc-demo" hidden>지금은 체험 모드라 샘플 데이터로 연습할 수 있어요. 상단 입력창에 예시 버튼을 눌러 바로 체험해 보세요!</div>
+            </div>
+            <div id="guideFoldedBar" class="gc-folded" hidden>
+              <span><b>처음 오셨나요?</b> 30초 사용법 — ① 내 이야기 → ② 키워드 검색 → ③ 링크 → 기획본 → ④ 임시저장</span>
+              <button id="btnGuideFoldOpen" class="btn ghost sm" type="button">펼치기</button>
+            </div>
+          </section>
+
           <p class="eyebrow"><span class="dot"></span>에이텐츠 스터디 · 원스톱 4단계 스튜디오</p>
           <h1 class="h1">주제 적고, 링크 넣고,<br><span class="lime">3초 훅</span>만 갈아 끼워요.</h1>
           <p class="hero-sub">이미 터진 시장 데이터에서 출발해, 내 이야기와 검증된 3초 훅으로 15분 만에 완성하는 에이텐츠 수강생 공용 스튜디오</p>
@@ -524,6 +654,7 @@ a{color:inherit}
             <span class="ex-label">분야 예시로 채워 보기</span>
             <div id="exampleChips" class="ex-chips"></div>
           </div>
+          <p class="hint-line" style="margin:-4px 0 12px">뭘 넣을지 모르겠다면 위 예시 버튼부터 눌러 보세요 — 3줄이 자동으로 채워져요.</p>
           <div class="story-grid">
             <div class="story-row"><span class="s-n">①</span><div class="story-q"><label class="q-lbl" for="story0">오늘 겪은 일·실수 1줄</label><textarea id="story0" class="input story-area" rows="1" placeholder="예: 릴스 올리기 전에 대본을 30분씩 고민하다 결국 안 올렸어요"></textarea></div></div>
             <div class="story-row"><span class="s-n">②</span><div class="story-q"><label class="q-lbl" for="story1">그때 든 진짜 속마음 1줄</label><textarea id="story1" class="input story-area" rows="1" placeholder="예: 완벽하게 만들려다 아무것도 못 올리는 게 제일 무서웠어요"></textarea></div></div>
@@ -592,6 +723,7 @@ a{color:inherit}
                 <span id="urlDetect" class="detect">링크를 붙여넣으면 플랫폼을 자동으로 확인해요</span>
                 <button id="btnSample" class="link-btn" type="button">샘플 대본으로 먼저 써 보기</button>
               </div>
+              <p class="hint-line">링크가 없어도 돼요 — ‘샘플 대본으로 먼저 써 보기’를 누르면 여기에 바로 결과가 나와요.</p>
             </div>
             <div class="pane" id="pane-paste" hidden>
               <label class="field-lbl" for="pasteTitle">제목 <span>(선택)</span></label>
@@ -603,6 +735,13 @@ a{color:inherit}
                 <button id="btnBreakdown" class="btn primary" type="button">기획본으로 분해하기</button>
               </div>
             </div>
+          </div>
+
+          <!-- 빈 화면 안내 (첫 결과를 뽑기 전) -->
+          <div id="step3Empty" class="step-empty">
+            <b>아직 뽑은 결과가 없어요.</b><br>
+            위에 링크를 붙여넣고 <b>‘대본·기획본 뽑기’</b>를 누르면 여기에 대본·기획본이 나와요.<br>
+            <button id="btnEmptyTry" class="btn primary sm" type="button" style="margin-top:10px">예시로 바로 체험하기</button>
           </div>
 
           <!-- 추출 결과: A 원문 / B 구조 해부 / C 3초 훅 5안 -->
@@ -842,7 +981,7 @@ var CONFIG = {
 CONFIG.FN_URL = CONFIG.SUPABASE_URL + '/functions/v1/' + CONFIG.FN_NAME;
 var APP_URL = location.origin + location.pathname;
 
-var KEYS = { gate:'rsh_gate_v1', invite:'rsh_invite_code_v1', lib:'rsh_library_v1', guest:'rsh_guest_v1', gatePrefix:'rsh_gate_u_', museUrl:'rsh_muse_url_v1' };
+var KEYS = { gate:'rsh_gate_v1', invite:'rsh_invite_code_v1', lib:'rsh_library_v1', guest:'rsh_guest_v1', gatePrefix:'rsh_gate_u_', museUrl:'rsh_muse_url_v1', guide:'rsh_guide_v1' };
 
 /* ── 콘텐츠 목적 2종 · 분야 카테고리 · 1단계 분야별 예시 ── */
 var CATEGORIES = ['자기계발','뷰티','운동','부업·수익화','공예·예술','트렌드','기타'];
@@ -1028,6 +1167,86 @@ function openMuseModal(){
     '<div class="m-actions"><button id="museClose" class="btn ghost sm" type="button">닫기</button></div>');
   $('museCopy').onclick = function(){ copyText(MUSE_PROMPT, '뮤즈 프롬프트를 복사했어요. 뮤즈에 그대로 붙여넣으세요'); };
   $('museClose').onclick = closeModal;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   처음 오셨나요? 30초 사용법 가이드
+   ════════════════════════════════════════════════════════════════ */
+function guidePref(){
+  var p = lsGet(KEYS.guide);
+  return (p === 'folded' || p === 'hidden') ? p : 'open';
+}
+function setGuidePref(p){ lsSet(KEYS.guide, p); applyGuideUI(); }
+function applyGuideUI(){
+  var card = $('guideCard'); if (!card) return;
+  var pref = guidePref();
+  card.hidden = pref === 'hidden';
+  var open = $('guideOpen'), fold = $('guideFoldedBar');
+  if (open) open.hidden = pref === 'folded';
+  if (fold) fold.hidden = pref !== 'folded';
+  var banner = $('guideDemoBanner');
+  if (banner) {
+    var demo = state.guest || !state.live;
+    banner.hidden = !demo;
+    banner.textContent = (state.guest ? '지금은 체험 모드라' : '지금은 데모 모드라') + ' 샘플 데이터로 연습할 수 있어요. 상단 입력창에 예시 버튼을 눌러 바로 체험해 보세요!';
+  }
+}
+function openGuideModal(){
+  var pref = guidePref();
+  var showCardBtn = pref !== 'open'
+    ? '<button id="gmShowCard" class="btn ghost" type="button">첫 화면 가이드 카드 ' + (pref === 'folded' ? '펼치기' : '다시 보기') + '</button>'
+    : '';
+  openModal(
+    '<div class="m-head"><span class="m-kicker">GUIDE · 30초 사용법</span><h3 class="m-title">처음 오셨나요?<br>이 순서대로만 하면 돼요</h3></div>' +
+    '<div class="gm-start"><span class="gm-start-k">시작하기</span>카카오 로그인 → 초대코드(스터디 공지에서 확인, 처음 한 번만) 또는 <b>체험 모드</b>로 바로 둘러보기</div>' +
+    '<ol class="gm-steps">' +
+      '<li><span class="gm-no">①</span><div><b>내 이야기</b><p>내 경험 3줄만 적어요. 막히면 <b>예시 채우기</b> 버튼을 누르면 돼요.</p></div></li>' +
+      '<li><span class="gm-no">②</span><div><b>키워드 검색</b><p>프롬프트를 복사해서 <b>어사이드</b>에 붙여넣고 떡상 영상을 찾아요.</p></div></li>' +
+      '<li><span class="gm-no">③</span><div><b>링크 → 기획본</b><p>찾은 링크를 넣고 대본·<b>후·신·씨</b>를 뽑고 훅 5개 변주까지 받아요.</p></div></li>' +
+      '<li><span class="gm-no">④</span><div><b>임시저장</b><p>완성한 대본을 복사해서 어사이드로 인스타에 임시저장. 발행 버튼만 사람이 눌러요.</p></div></li>' +
+    '</ol>' +
+    '<div class="gm-info">' +
+      '<div><b>하루 사용량</b><span>인스타 릴스 3회 · 유튜브 5회 · 직접 붙여넣기 10회 · 매일 00:00(KST) 초기화</span></div>' +
+      '<div><b>떡상 릴스 아카이브</b><span>수강생들이 찾은 떡상 릴스를 구경하고 “이 훅으로 내 이야기 변주하기”로 바로 내 대본을 만들어요.</span></div>' +
+      '<div><b>보관함</b><span>뽑은 기획본은 이 기기에 자동 저장돼요. JSON 백업·가져오기도 돼요.</span></div>' +
+      '<div><b>인스타 업로드 대시보드</b><span>뮤즈에게 프롬프트를 붙여넣으면 업로드 기록을 추적하는 대시보드를 만들어 줘요.</span></div>' +
+    '</div>' +
+    '<div class="m-actions col">' +
+      '<button id="gmQuick" class="btn primary" type="button">▶ 바로 체험하기</button>' +
+      showCardBtn +
+      '<button id="gmClose" class="btn ghost" type="button">닫기</button>' +
+    '</div>'
+  );
+  $('gmQuick').onclick = function(){ closeModal(); startQuickTour(); };
+  var sc = $('gmShowCard'); if (sc) sc.onclick = function(){ setGuidePref('open'); closeModal(); toast('첫 화면 가이드 카드를 다시 보여 드려요'); };
+  $('gmClose').onclick = closeModal;
+}
+function startQuickTour(){
+  switchView('studio');
+  var story = readStory();
+  var useDemo = !(story[0] || story[1] || story[2]);
+  var opts;
+  if (useDemo) {
+    setContentType(CONFIG.DEMO_CONTENT_TYPE, true); setCategory(CONFIG.DEMO_CATEGORY, true);
+    $('viewsInput').value = String(CONFIG.DEMO_VIEWS);
+    for (var i = 0; i < 3; i++) { var el = $('story' + i); el.value = CONFIG.DEMO_STORY[i] || ''; autoGrow(el); }
+    $('kwInput').value = CONFIG.DEMO_KEYWORDS.join(', ');
+    story = CONFIG.DEMO_STORY.slice();
+    opts = { contentType: CONFIG.DEMO_CONTENT_TYPE, category: CONFIG.DEMO_CATEGORY, views: CONFIG.DEMO_VIEWS };
+  } else {
+    if (!readKeywords().length) $('kwInput').value = CONFIG.DEMO_KEYWORDS.join(', ');
+    opts = { contentType: state.contentType, category: state.category, views: parseViews($('viewsInput').value) };
+  }
+  var kws = readKeywords();
+  var rec = buildLocalRecord(CONFIG.DEMO_SCRIPT, CONFIG.DEMO_TITLE, 'instagram', true, opts);
+  rec.my_story = story.slice(); rec.keywords = kws.slice();
+  renderResult(rec, { keepStory: true, keepKw: true });
+  upsertRecord(rec);
+  var lh = localHooks(story.slice(), kws.slice(), rec.breakdown.hook.type, rec.breakdown.hook.text, rec.breakdown.cta.text);
+  rec.hooks = normHooks(lh.hooks); rec.body_fixed = lh.body_fixed; rec.full_draft = lh.full_draft; rec.hooks_mode = 'local';
+  renderHookOut(rec); upsertRecord(rec); updateStep4(); updateKwChips(); setRail(3);
+  scrollToEl('step3');
+  toast('예시로 바로 체험해요 — 3단계에 대본·기획본·훅 5안이 나왔어요');
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -1231,6 +1450,7 @@ function updateModeUI(){
   var nl = $('btnNoticeLogin'); if (nl) nl.onclick = signInKakao;
   var sync = $('btnSync'); if (sync) sync.hidden = !state.live;
   applyUsageUI();
+  applyGuideUI();
 }
 async function loadQuota(){
   if (!state.user || !state.healthOk) { state.quota = null; applyUsageUI(); return; }
@@ -1779,6 +1999,7 @@ function renderResult(rec, opts){
   else if (!opts.keepKw && !($('kwInput').value || '').trim() && bd.keywords.length) { $('kwInput').value = bd.keywords.join(', '); updateKwChips(); }
 
   $('result').hidden = false;
+  var se3 = $('step3Empty'); if (se3) se3.hidden = true;
   $('resPlatform').textContent = platformLabel(rec.platform) + (rec.is_demo ? ' · 샘플' : '');
   $('resPlatform').className = 'pill ' + platformClass(rec.platform);
   $('resType').textContent = TYPE_DEF[ct].short; $('resType').className = 'pill ' + TYPE_DEF[ct].cls;
@@ -2389,6 +2610,17 @@ function bindStatic(){
   $('gateInviteForm').addEventListener('submit', submitInvite);
   $('btnTopLogin').addEventListener('click', signInKakao);
   $('btnSettings').addEventListener('click', openSettings);
+  // first-time guide
+  $('btnGuide').addEventListener('click', openGuideModal);
+  $('btnGuideTry').addEventListener('click', startQuickTour);
+  $('btnGuideFold').addEventListener('click', function(){ setGuidePref('folded'); });
+  $('btnGuideFoldOpen').addEventListener('click', function(){ setGuidePref('open'); });
+  $('btnGuideHide').addEventListener('click', function(){ setGuidePref('hidden'); toast('가이드 카드를 숨겼어요. 상단 ? 가이드에서 언제든 다시 볼 수 있어요'); });
+  $('guideSteps').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-guide-step]') : null; if (!b) return;
+    var s = b.getAttribute('data-guide-step'); setRail(s); scrollToEl('step' + s);
+  });
+  $('btnEmptyTry').addEventListener('click', startQuickTour);
   // subnav
   var nvs = document.querySelectorAll('.subnav .nv[data-view]');
   for (var n = 0; n < nvs.length; n++) nvs[n].addEventListener('click', function(){ switchView(this.getAttribute('data-view')); });
@@ -2543,7 +2775,7 @@ function init(){
 }
 
 // 테스트·디버그용 최소 노출 (비밀 없음)
-window.__rsh = { state: state, CONFIG: CONFIG, detectUrl: detectUrl, localBreakdown: localBreakdown, localHooks: localHooks, renderAdmin: renderAdmin, loadAdmin: loadAdmin, switchView: switchView };
+window.__rsh = { state: state, CONFIG: CONFIG, detectUrl: detectUrl, localBreakdown: localBreakdown, localHooks: localHooks, renderAdmin: renderAdmin, loadAdmin: loadAdmin, switchView: switchView, openGuideModal: openGuideModal, applyGuideUI: applyGuideUI, startQuickTour: startQuickTour };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

@@ -17,6 +17,8 @@
      아카이브(공용 뷰) → 관리자 대시보드(표·CSV 다운로드) → 뮤즈 URL 설정 → 로그아웃
   R. 라이브(CI_LIVE=1): https://achiever2520.github.io/reels-script-hub/ 스모크
   P. 스크린샷 저장: downloads/reels_script_hub_desktop.png · reels_script_hub_mobile.png
+  G. 첫 화면 가이드 (게이트 3컷 미리보기 · 30초 사용법 카드 · 접기/다시 안 보기 localStorage ·
+     ? 가이드 모달 · 바로 체험하기 · 빈 화면 안내/힌트) + 가이드 스크린샷 4장
 """
 import functools
 import http.server
@@ -559,6 +561,127 @@ def run_demo_flow(page, tag, shots=None):
 
 
 # ════════════════════════════════════════════════════════════════════════
+# G. 첫 화면 가이드 (게이트 3컷 · 30초 사용법 · ? 가이드 모달 · 바로 체험)
+# ════════════════════════════════════════════════════════════════════════
+def run_guide_flow(browser, name, w, h, shots):
+    tag = "[G %s %d]" % (name, w)
+    ctx, page, mk = new_page(browser, w, h, live=False)
+    c = Ctx(page)
+    gate_shot, app_shot = shots
+
+    page.goto(BASE, wait_until="domcontentloaded")
+    page.wait_for_selector("#gateKakaoBtn", timeout=15000)
+    page.wait_for_timeout(400)
+
+    # 게이트: 1초 정체성 + 3컷 미리보기
+    gate_txt = page.inner_text("#gateLogin")
+    check(tag + " 게이트 헤드라인: 릴스 링크 하나만 넣으면, 대본과 기획본이 바로 나와요",
+          "릴스 링크 하나만 넣으면," in gate_txt and "대본과 기획본이 바로 나와요" in gate_txt)
+    gs = page.eval_on_selector_all("#gateLogin .gs-card", "els => els.map(e => e.innerText.replace(/\\s+/g,' ').trim())")
+    check(tag + " 게이트 3컷 미리보기 카드 3장(① 링크 붙여넣기 / ② 대본·후신씨 자동 해부 / ③ 내 이야기로 훅 5안 변주)",
+          len(gs) == 3 and "링크 붙여넣기" in gs[0] and "인스타 릴스·유튜브 쇼츠" in gs[0]
+          and "대본·후신씨 자동 해부" in gs[1] and "0~3초 훅·본문·신뢰·CTA" in gs[1]
+          and "내 이야기로 훅 5안 변주" in gs[2] and "오늘 찍을 대본 완성" in gs[2], gs)
+    check(tag + " 게이트 하단 1줄 안내(체험 모드 · 카카오 로그인 → 초대코드)",
+          "체험 모드로 먼저 둘러보거나, 카카오 로그인 → 초대코드(스터디 공지 확인)로 시작하세요." in page.inner_text("#gateLogin .gate-note"))
+    ok, m = no_hscroll(page)
+    check(tag + " 게이트 가로 스크롤 0", ok, m)
+    page.screenshot(path=gate_shot, full_page=False)
+    check(tag + " 게이트 스크린샷 저장 " + os.path.basename(gate_shot), os.path.exists(gate_shot) and os.path.getsize(gate_shot) > 30000)
+
+    # 체험 모드 진입 → 첫 화면 가이드 기본 펼침
+    page.click("#gateDemoBtn")
+    page.wait_for_selector("#app:not([hidden])", timeout=8000)
+    page.wait_for_timeout(900)
+    check(tag + " 첫 진입 → 30초 사용법 가이드 카드 표시(기본 펼침)",
+          page.is_visible("#guideCard") and page.is_visible("#guideOpen") and not page.is_visible("#guideFoldedBar"))
+    gtxt = page.inner_text("#guideCard")
+    check(tag + " 가이드 제목: 처음 오셨나요? · 30초 사용법 · 이 순서대로만 누르면 돼요",
+          "처음 오셨나요?" in gtxt and "30초 사용법" in gtxt and "이 순서대로만" in gtxt)
+    gs2 = page.eval_on_selector_all("#guideSteps .gc-step", "els => els.map(e => e.innerText.replace(/\\s+/g,' ').trim())")
+    check(tag + " 가이드 4단계 카드가 레일과 일치(① 내 이야기 / ② 키워드 검색 / ③ 링크 → 기획본 / ④ 임시저장)",
+          len(gs2) == 4 and "① 내 이야기" in gs2[0] and "내 경험 3줄만 적기" in gs2[0] and "예시 채우기 버튼 클릭" in gs2[0]
+          and "② 키워드 검색" in gs2[1] and "프롬프트 복사해서 어사이드에 붙여넣고 떡상 영상 찾기" in gs2[1]
+          and "③ 링크 → 기획본" in gs2[2] and "후·신·씨" in gs2[2] and "훅 5개 변주" in gs2[2]
+          and "④ 임시저장" in gs2[3] and "완성한 대본 복사해서 어사이드로 인스타 임시저장" in gs2[3], gs2)
+    check(tag + " 체험 모드 배너 정확한 문구",
+          page.is_visible("#guideDemoBanner") and page.inner_text("#guideDemoBanner").strip() == "지금은 체험 모드라 샘플 데이터로 연습할 수 있어요. 상단 입력창에 예시 버튼을 눌러 바로 체험해 보세요!",
+          page.inner_text("#guideDemoBanner"))
+    check(tag + " 헤더 ? 가이드 버튼 항상 표시",
+          page.is_visible("#btnGuide") and "가이드" in (page.text_content("#btnGuide") or "") and (page.get_attribute("#btnGuide", "aria-label") or "") == "가이드 열기")
+    check(tag + " 바로 체험하기 버튼 + 빈 화면 안내 + 입력 힌트",
+          page.is_visible("#btnGuideTry") and page.is_visible("#step3Empty")
+          and "뭘 넣을지 모르겠다면 위 예시 버튼부터 눌러 보세요" in page.inner_text("#step1")
+          and "링크가 없어도 돼요" in page.inner_text("#step3"))
+    ok, m = no_hscroll(page)
+    check(tag + " 앱 첫 화면 가로 스크롤 0 (가이드 펼침)", ok, m)
+    page.screenshot(path=app_shot, full_page=False)
+    check(tag + " 앱 첫 화면 스크린샷 저장 " + os.path.basename(app_shot), os.path.exists(app_shot) and os.path.getsize(app_shot) > 30000)
+
+    # 접기 → localStorage 저장 → 새로고침 유지 → ? 가이드 모달 → 카드 펼치기
+    page.click("#btnGuideFold")
+    page.wait_for_timeout(200)
+    stored = page.evaluate("() => localStorage.getItem('rsh_guide_v1')")
+    check(tag + " 접기 → 가이드 본문 숨김 + 접힌 바 표시 + localStorage 'folded'",
+          not page.is_visible("#guideOpen") and page.is_visible("#guideFoldedBar") and stored == "folded", stored)
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector("#app:not([hidden])", timeout=8000)
+    page.wait_for_timeout(700)
+    check(tag + " 새로고침 후에도 접힌 상태 유지", not page.is_visible("#guideOpen") and page.is_visible("#guideFoldedBar"))
+    page.click("#btnGuide")
+    page.wait_for_selector("#modalCard .gm-steps", timeout=4000)
+    mtxt = page.inner_text("#modalCard")
+    check(tag + " ? 가이드 모달: 시작(카카오·초대코드·체험) + 4단계 + 하루 사용량 + 아카이브/뮤즈",
+          "30초 사용법" in mtxt and "카카오 로그인" in mtxt and "초대코드" in mtxt and "체험 모드" in mtxt
+          and "내 이야기" in mtxt and "키워드 검색" in mtxt and "링크 → 기획본" in mtxt and "임시저장" in mtxt
+          and "하루 사용량" in mtxt and "인스타 릴스 3회" in mtxt and "떡상 릴스 아카이브" in mtxt and "뮤즈" in mtxt, mtxt[:200])
+    check(tag + " 접힌 상태 모달에 ‘첫 화면 가이드 카드 펼치기’ 버튼",
+          page.is_visible("#gmShowCard") and "펼치기" in page.inner_text("#gmShowCard"))
+    page.click("#gmShowCard")
+    page.wait_for_timeout(250)
+    check(tag + " 모달에서 카드 펼치기 → 가이드 다시 펼침 + localStorage 'open'",
+          page.is_visible("#guideOpen") and not page.is_visible("#guideFoldedBar") and page.evaluate("() => localStorage.getItem('rsh_guide_v1')") == "open")
+
+    # 다시 안 보기 → localStorage 저장 → 새로고침 유지 → ? 가이드로 다시 보기
+    page.click("#btnGuideHide")
+    page.wait_for_timeout(200)
+    check(tag + " 다시 안 보기 → 카드 숨김 + localStorage 'hidden'",
+          not page.is_visible("#guideCard") and page.evaluate("() => localStorage.getItem('rsh_guide_v1')") == "hidden")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector("#app:not([hidden])", timeout=8000)
+    page.wait_for_timeout(700)
+    check(tag + " 새로고침 후에도 카드 숨김 유지 · ? 가이드 버튼은 그대로",
+          not page.is_visible("#guideCard") and page.is_visible("#btnGuide"))
+    page.click("#btnGuide")
+    page.wait_for_selector("#modalCard .gm-steps", timeout=4000)
+    check(tag + " 숨긴 상태 모달에 ‘첫 화면 가이드 카드 다시 보기’ 버튼",
+          page.is_visible("#gmShowCard") and "다시 보기" in page.inner_text("#gmShowCard"))
+    page.click("#gmShowCard")
+    page.wait_for_timeout(250)
+    check(tag + " 모달에서 카드 다시 보기 → 가이드 카드 복귀", page.is_visible("#guideCard") and page.is_visible("#guideOpen"))
+
+    # 바로 체험하기 → 예시 내 이야기 채워지고 결과·훅 5안 즉시 표시
+    page.click("#btnGuideTry")
+    page.wait_for_selector("#result:not([hidden])", timeout=8000)
+    page.wait_for_timeout(700)
+    check(tag + " 바로 체험하기 → 예시 3줄 자동 입력",
+          "릴스 대본을 30분씩" in page.input_value("#story0") and "완성보다 업로드가 먼저" in page.input_value("#story2"))
+    check(tag + " 바로 체험하기 → 결과 4칸 + 훅 5안 즉시 표시 + 빈 화면 안내 숨김",
+          page.eval_on_selector_all("#planBlocks .bb", "e=>e.length") == 4
+          and page.eval_on_selector_all("#hookList .hook", "e=>e.length") == 5
+          and not page.is_visible("#step3Empty"))
+    check(tag + " 바로 체험하기 → 레일 3단계 활성", page.get_attribute(".rail-n.on", "data-step") == "3")
+    page.click('#guideSteps [data-guide-step="1"]')
+    page.wait_for_timeout(500)
+    check(tag + " 가이드 ① 카드 클릭 → 1단계로 이동", page.get_attribute(".rail-n.on", "data-step") == "1")
+    ok, m = no_hscroll(page)
+    check(tag + " 가로 스크롤 0 (가이드 상호작용 후)", ok, m)
+    errs = c.errors()
+    check(tag + " 콘솔 에러 0건", len(errs) == 0, errs)
+    ctx.close()
+
+
+# ════════════════════════════════════════════════════════════════════════
 # L. 실시간 모드 (가짜 카카오 세션 + Edge Function/REST 모킹)
 # ════════════════════════════════════════════════════════════════════════
 def run_live_flow(browser):
@@ -579,6 +702,8 @@ def run_live_flow(browser):
     page.wait_for_selector("#app:not([hidden])", timeout=10000)
     page.wait_for_timeout(900)
     check(tag + " 올바른 초대코드 → 앱 입장", page.is_visible("#app"))
+    check(tag + " 첫 진입 30초 사용법 가이드 표시 · 실시간 모드에선 체험 배너 숨김",
+          page.is_visible("#guideCard") and page.is_visible("#guideOpen") and not page.is_visible("#guideDemoBanner"))
     check(tag + " 모드 배지 = 실시간 추출 모드", page.inner_text("#modeBadgeTxt").strip() == "실시간 추출 모드", page.inner_text("#modeBadgeTxt"))
     um = page.inner_text("#usageMain")
     check(tag + " 사용량 게이지: 인스타 릴스 오늘 1 / 3회 사용 · 내일 00:00(KST) 초기화",
@@ -794,6 +919,14 @@ def main():
 
             # ── 실시간 모드 모킹 ──
             run_live_flow(b)
+
+            # ── 첫 화면 가이드 (게이트 3컷 · 30초 사용법 · ? 가이드 모달 · 바로 체험) ──
+            run_guide_flow(b, "desktop", 1280, 800, (
+                os.path.join(DL, "reels_script_hub_guide_desktop_gate.png"),
+                os.path.join(DL, "reels_script_hub_guide_desktop_app.png")))
+            run_guide_flow(b, "mobile", 390, 844, (
+                os.path.join(DL, "reels_script_hub_guide_mobile_gate.png"),
+                os.path.join(DL, "reels_script_hub_guide_mobile_app.png")))
 
             # ── 라이브 사이트 ──
             if os.environ.get("CI_LIVE") == "1":
